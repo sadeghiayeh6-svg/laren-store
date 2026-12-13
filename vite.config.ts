@@ -74,6 +74,10 @@ export default defineConfig(({ command, isPreview }) => ({
       ? [
           nitro({
             preset: "vercel",
+            // PGlite loads pglite.data and pglite.wasm relative to its module URL.
+            // Nitro otherwise bundles the JS but omits these runtime assets.
+            // Full-trace the package so Vercel includes the complete package files.
+            traceDeps: ["@electric-sql/pglite*"],
           }),
         ]
       : []),
